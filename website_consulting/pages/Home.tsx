@@ -1,20 +1,8 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowDown,
-  ArrowDownRight,
-  ArrowRight,
-  ArrowUpRight,
-  Layers3,
-  MoveUpRight,
-} from "lucide-react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
-import FreightFilm from "../components/FreightFilm";
+import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { motion, useScroll, useReducedMotion } from "framer-motion";
+import Particles from "../components/Particles";
 import Reveal from "../components/Reveal";
 import ContactBand from "../components/ContactBand";
 import { services } from "../data/services";
@@ -35,21 +23,16 @@ const steps = [
 ];
 
 export default function Home() {
-  const hero = useRef<HTMLElement>(null);
   const approach = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress: stepProgress } = useScroll({
     target: approach,
     offset: ["start 72%", "end 54%"],
   });
-  const { scrollYProgress } = useScroll({
-    target: hero,
-    offset: ["start start", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 38]);
   return (
     <>
-      <section className="hero" ref={hero}>
+      <section className="hero">
+        <Particles />
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="kicker">
@@ -58,7 +41,7 @@ export default function Home() {
             <h1>
               Supply chain
               <br />
-              <em>optimization.</em>
+              <span className="hero-accent">optimization.</span>
             </h1>
             <p className="hero-intro">
               I’m Donato Maragno. I build mathematical models that help teams
@@ -73,9 +56,6 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <motion.div className="hero-art" style={{ y: reduced ? 0 : y }}>
-            <FreightFilm />
-          </motion.div>
         </div>
       </section>
       <section className="services section" id="services">
@@ -139,41 +119,6 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="orbit-feature section">
-        <div className="wrap">
-          <Reveal className="orbit-grid">
-            <div>
-              <p className="kicker">
-                <Layers3 size={15} /> Software
-              </p>
-              <h2>
-                Orbit<span>.</span>
-              </h2>
-              <p className="lead">
-                An inventory planning tool for mapping a supply network,
-                forecasting demand and comparing reorder policies.
-              </p>
-              <Link className="text-link" to="/products/orbit">
-                Explore Orbit <ArrowRight size={17} />
-              </Link>
-            </div>
-            <Link
-              to="/products/orbit"
-              className="product-preview"
-              aria-label="Explore Orbit inventory planning"
-            >
-              <img
-                src="/images/optimization.png"
-                loading="lazy"
-                alt="Orbit inventory policy comparison screen"
-              />
-              <span className="round-arrow">
-                <MoveUpRight size={18} />
-              </span>
-            </Link>
-          </Reveal>
         </div>
       </section>
       <ContactBand />

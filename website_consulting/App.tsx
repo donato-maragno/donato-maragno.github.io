@@ -12,7 +12,6 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Orbit from "./pages/Orbit";
 import Service from "./pages/Service";
 import { services } from "./data/services";
 import "./index.css";
@@ -53,7 +52,6 @@ function Site() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/products/orbit" element={<Orbit />} />
           {services.map((service) => (
             <Route
               key={service.id}

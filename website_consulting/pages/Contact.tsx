@@ -5,11 +5,7 @@ import { email, profiles, services } from "../data/services";
 
 export default function Contact() {
   const [params] = useSearchParams();
-  const topics = [
-    ...services.map((s) => s.title),
-    "Orbit",
-    "Research collaboration",
-  ];
+  const topics = [...services.map((s) => s.title), "Research collaboration"];
   const topic = params.get("topic") || "";
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
