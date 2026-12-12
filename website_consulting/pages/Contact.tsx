@@ -54,7 +54,7 @@ export default function Contact() {
             <i /> Contact
           </p>
           <h1>
-            Get in <em>touch.</em>
+            Get in <span className="hero-accent">touch.</span>
           </h1>
           <p className="lead">
             What are you trying to plan? Tell me about the decision, what makes
