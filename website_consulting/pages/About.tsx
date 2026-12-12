@@ -1,8 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { profiles } from "../data/services";
+import { publications } from "../data/publications";
+import PaperThumbnail from "../components/PaperThumbnail";
 import ContactBand from "../components/ContactBand";
+
+const years = Array.from(new Set(publications.map((p) => p.year))).sort(
+  (a, b) => b - a,
+);
+
 export default function About() {
   return (
     <>
@@ -45,41 +52,70 @@ export default function About() {
         </div>
       </section>
       <section className="section about-research">
-        <div className="wrap approach-grid">
+        <div className="wrap approach-grid about-pub-layout">
           <div className="sticky-title">
             <p className="kicker">
               <i /> Research
             </p>
             <h2>
-              Selected work<span>.</span>
+              Publications<span>.</span>
             </h2>
+            <p className="about-research-note">
+              Papers, preprints, and software by year. Starred items highlight
+              key work.
+            </p>
+            <a
+              className="text-link about-scholar-link"
+              href={profiles.scholar}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Scholar <ArrowUpRight size={17} />
+            </a>
           </div>
-          <div className="reading-list">
-            <a href={profiles.university}>
-              <div>
-                <small>Doctoral dissertation · 2025</small>
-                <h3>Optimization with constraint learning</h3>
-                <p>
-                  Learning planning rules from data, with applications in food
-                  aid and radiotherapy.
-                </p>
-              </div>
-              <ArrowUpRight />
-            </a>
-            <a href="https://github.com/hwiberg/OptiCL">
-              <div>
-                <small>Open-source software</small>
-                <h3>OptiCL</h3>
-                <p>
-                  A Python package for using learned constraints in optimization
-                  models. I developed it with collaborators.
-                </p>
-              </div>
-              <ArrowUpRight />
-            </a>
-            <a className="text-link" href={profiles.scholar}>
-              All publications <ArrowUpRight size={17} />
-            </a>
+          <div className="pub-years">
+            {years.map((year) => {
+              const items = publications.filter((p) => p.year === year);
+              return (
+                <div className="pub-year-group" key={year}>
+                  <div className="pub-year-header">
+                    <span className="pub-year">{year}</span>
+                  </div>
+                  <div className="pub-list">
+                    {items.map((pub) => (
+                      <a
+                        key={pub.id}
+                        className={
+                          pub.featured ? "pub-card pub-card-featured" : "pub-card"
+                        }
+                        href={pub.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <PaperThumbnail id={pub.id} featured={pub.featured} />
+                        <div className="pub-body">
+                          <div className="pub-meta">
+                            <small>{pub.venue}</small>
+                            {pub.featured && (
+                              <span
+                                className="pub-star-badge"
+                                aria-label="Relevant featured work"
+                              >
+                                <Star size={11} fill="currentColor" />{" "}
+                                {pub.featuredLabel || "Key work"}
+                              </span>
+                            )}
+                          </div>
+                          <h3>{pub.title}</h3>
+                          <p>{pub.description}</p>
+                        </div>
+                        <ArrowUpRight size={18} className="pub-arrow" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
