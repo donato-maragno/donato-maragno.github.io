@@ -1,20 +1,21 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { profiles } from "../data/services";
 import ContactBand from "../components/ContactBand";
 export default function About() {
   return (
     <>
-      <section className="inner-hero">
+      <section className="inner-hero about-hero">
         <div className="wrap detail-grid about-grid">
-          <div>
+          <div className="about-copy">
             <p className="kicker">
               <i /> About me
             </p>
             <h1>
               Donato
               <br />
-              <em>Maragno.</em>
+              <span className="hero-accent">Maragno.</span>
             </h1>
             <p className="lead">
               I’m a decision scientist at Amazon. My work sits between
@@ -25,20 +26,27 @@ export default function About() {
               how to build planning models when some of the rules have to be
               learned from data.
             </p>
-            <a className="text-link" href={profiles.linkedin}>
-              LinkedIn profile <ArrowUpRight size={17} />
-            </a>
+            <div className="hero-actions">
+              <Link className="button primary" to="/contact">
+                Get in touch <ArrowUpRight size={17} />
+              </Link>
+              <a className="text-link" href={profiles.linkedin}>
+                LinkedIn profile <ArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
-          <img
-            className="portrait"
-            src="/images/aboutme.jpeg"
-            alt="Donato Maragno"
-          />
+          <div className="about-portrait-frame">
+            <img
+              className="portrait"
+              src="/images/aboutme.jpeg"
+              alt="Donato Maragno"
+            />
+          </div>
         </div>
       </section>
-      <section className="section paper">
+      <section className="section about-research">
         <div className="wrap approach-grid">
-          <div>
+          <div className="sticky-title">
             <p className="kicker">
               <i /> Research
             </p>
